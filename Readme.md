@@ -41,7 +41,9 @@ The ball moves continuously within the graphics window. When it reaches a bounda
 
 ## Output
 
-![alt text](output1.jpeg) ![alt text](Output2.jpeg)
+![alt text](output1jpeg) 
+
+![alt text](Output2.jpeg)
 ## Author
 
 Mohammad Rimon

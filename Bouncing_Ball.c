@@ -1,7 +1,7 @@
-/* londo_hw3.c
- * Fixed & Modernized Version
+/*
+ * Bouncing Ball Animation using OpenGL GLUT
+ * Computer Graphics Project
  */
-
 #define _USE_MATH_DEFINES
 #include <stdio.h>
 #include <stdlib.h>
@@ -16,17 +16,17 @@
 
 float WINDOW_SIZE = 700;
 char* debug = "debug";
-int totalNum = 10;          // total number of circles (10 by default)
-float radius = 0.1;         // circle radius
-int waitTime = 16;          // milliseconds between steps (~60fps)
+int totalNum = 10;          
+float radius = 0.1;         
+int waitTime = 16;          
 
-// coordinates
+
 float x[10];
 float y[10];
-// velocity
+
 float vx[10];
 float vy[10];
-// color
+
 float colorR[10];
 float colorG[10];
 float colorB[10];
@@ -36,7 +36,7 @@ float glowAlph[10];
 int lights = 1;
 float lightGlow = 0;
 
-// Function to write a string to the screen at a specified location
+
 void bitmapText(float x, float y, const char* words) {
     glRasterPos2f(x, y);
     int len = (int) strlen(words);
@@ -45,11 +45,11 @@ void bitmapText(float x, float y, const char* words) {
     }
 }
 
-// Creates a gl triangle fan circle of indicated radius and segments
+
 void flatCircle(float cx, float cy, float radius, int segments) {
     float phi, x1, y1;
     glBegin(GL_TRIANGLE_FAN);
-    glVertex2f(cx, cy);                 // center vertex
+    glVertex2f(cx, cy);                
     for (int j = 0; j <= segments; j++) {
         phi = 2.0f * M_PI * j / segments;
         x1 = radius * cos(phi) + cx;
@@ -65,9 +65,9 @@ void circle(float cx, float cy,
 {
     float phi, x1, y1;
     glBegin(GL_TRIANGLE_FAN);
-    glColor3f(outerR + 0.3f, outerG + 0.3f, outerB + 0.3f); // inner color
-    glVertex2f(cx, cy);                                    // center vertex
-    glColor3f(outerR, outerG, outerB);                     // outer color
+    glColor3f(outerR + 0.3f, outerG + 0.3f, outerB + 0.3f); 
+    glVertex2f(cx, cy);                                    
+    glColor3f(outerR, outerG, outerB);                     
     for (int j = 0; j <= segments; j++) {
         phi = 2.0f * M_PI * j / segments;
         x1 = radius * cos(phi) + cx;
@@ -103,9 +103,9 @@ void glow(float cx, float cy,
 {
     float phi, x1, y1;
     glBegin(GL_TRIANGLE_FAN);
-    glColor4f(outerR + 0.5f, outerG + 0.5f, outerB + 0.5f, outerA); // inner
+    glColor4f(outerR + 0.5f, outerG + 0.5f, outerB + 0.5f, outerA); 
     glVertex2f(cx, cy);
-    glColor4f(outerR, outerG, outerB, 0.0f);                      // outer
+    glColor4f(outerR, outerG, outerB, 0.0f);                      
     for (int j = 0; j <= segments; j++) {
         phi = 2.0f * M_PI * j / segments;
         x1 = radius * cos(phi) + cx;
@@ -115,7 +115,7 @@ void glow(float cx, float cy,
     glEnd();
 }
 
-// Initializes all circle positions, colors, and velocities
+
 void initCircles(void) {
     srand(time(NULL));
     for(int i = 0; i < totalNum; i++) {
@@ -137,7 +137,7 @@ void display(void) {
     glClear(GL_COLOR_BUFFER_BIT);
 
     if(lights) {
-        // 3 background color panels
+        
         glBegin(GL_POLYGON);
         glColor3f(0.42f, 1.0f, 0.87f);
         glVertex2f(-1.0f, -1.0f);
@@ -165,17 +165,17 @@ void display(void) {
         glVertex2f(1.0f, -1.0f);
         glEnd();
 
-        // Help text
+        
         glColor3f(0.92f / 3.0f, 0.33f / 3.0f, 0.38f / 3.0f);
         bitmapText(-0.45f, 0.85f, "press <spacebar> to turn out the light!");
 
-        // Shadows
+        
         for (int i = 0; i < totalNum; i++) {
             glColor4f(0.0f, 0.0f, 0.0f, 0.5f);
             flatCircle(x[i] + x[i] / 15.0f, y[i] + (y[i] - 1.0f) / 20.0f, radius, 30);
         }
 
-        // Ball body & dynamic glow
+        
         for (int i = 0; i < totalNum; i++) {
             float gAlph = glowAlph[i] - 0.3f;
             circle(x[i], y[i], colorR[i] + gAlph, colorG[i] + gAlph, colorB[i] + gAlph, radius, 30);
@@ -185,27 +185,27 @@ void display(void) {
             }
         }
 
-        // Desk light
+        
         glow(0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.8f + lightGlow, 1.0f, 30);
         if(lightGlow > 0.0f) {
             lightGlow -= 0.04f;
         }
 
     } else {
-        // Lights out mode - corner lights
+        
         glow(-1.0f,  1.0f, -0.08f, 0.50f, 0.37f, 0.3f + lightGlow, 0.2f, 30);
         glow( 1.0f,  1.0f,  0.50f, 0.32f, 0.03f, 0.3f + lightGlow, 0.2f, 30);
         glow( 1.0f, -1.0f,  0.50f, 0.32f, 0.03f, 0.3f + lightGlow, 0.2f, 30);
         glow(-1.0f, -1.0f, -0.08f, 0.50f, 0.37f, 0.3f + lightGlow, 0.2f, 30);
 
-        // Help text
+        
         glColor4f(0.38f, 0.92f, 0.38f, 0.1f + lightGlow);
         bitmapText(-0.45f, 0.85f, "press <spacebar> to turn on the light!");
         if(lightGlow > 0.0f) {
             lightGlow -= 0.04f;
         }
 
-        // Outlines & collision glow
+        
         for (int i = 0; i < totalNum; i++) {
             glow(x[i], y[i], colorR[i], colorG[i], colorB[i], 1.0f, radius + 0.04f, 30);
             glColor3f(0.0f, 0.0f, 0.0f);
@@ -230,7 +230,7 @@ void timer(int value) {
         y[i] += vy[i];
     }
 
-    // Edge boundary bounces
+    
     for(int i = 0; i < totalNum; i++) {
         if(x[i] > 1.0f - radius) {
             x[i] = 1.0f - radius;
@@ -252,7 +252,7 @@ void timer(int value) {
             lightGlow = 1.0f;
         }
 
-        // Circle-to-circle 2D collision resolution
+        
         for(int j = i + 1; j < totalNum; j++) {
             float dx = x[i] - x[j];
             float dy = y[i] - y[j];
@@ -302,11 +302,11 @@ void mouse(int butt, int state, int x, int y) {
     }
 }
 
-// Correct signature: unsigned char key
+
 void keyboard(unsigned char key, int x, int y) {
-    if (key == 27) {         // ESC key
+    if (key == 27) {         
         exit(0);
-    } else if (key == ' ') {  // Spacebar key
+    } else if (key == ' ') {  
         lights = !lights;
     }
 }

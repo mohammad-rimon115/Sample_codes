@@ -66,14 +66,13 @@ The project includes two lighting modes that can be switched using the Spacebar.
 
 ## Output
 
+The final output is an interactive OpenGL graphics window containing multiple colorful bouncing balls with collision effects, shadows, and dynamic lighting.
+
 ![Output](./output1.00.jpeg)
 
 
 ![alt text](Output2.jpeg)
 
-The final output is an interactive OpenGL graphics window containing multiple colorful bouncing balls with collision effects, shadows, and dynamic lighting.
-
-**Add screenshots or a GIF of the program output here.**
 
 ## Team Members
 
